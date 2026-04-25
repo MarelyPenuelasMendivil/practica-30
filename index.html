@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Crear Usuario</title>
+</head>
+
+<body>
+
+<h2>Creación de Usuario</h2>
+
+<p>Ingresa nombre y apellido:</p>
+
+<input type="text" id="nombre" placeholder="Nombre">
+<br><br>
+
+<input type="text" id="apellido" placeholder="Apellido">
+<br><br>
+
+<button onclick="crearUsuario()">Generar</button>
+
+<h3 id="resultado"></h3>
+
+<script>
+function crearUsuario() {
+    let nombre = document.getElementById("nombre").value;
+    let apellido = document.getElementById("apellido").value;
+
+    let usuario = (nombre + apellido).toLowerCase();
+
+    let inicialNombre = nombre.charAt(0).toUpperCase();
+    let inicialApellido = apellido.charAt(0).toUpperCase();
+    let iniciales = inicialNombre + inicialApellido;
+
+    document.getElementById("resultado").innerHTML =
+        "Nombre de usuario: " + usuario + "<br>" +
+        "Iniciales: " + iniciales;
+}
+</script>
+
+</body>
+</html>
